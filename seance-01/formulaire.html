@@ -28,6 +28,10 @@
                     <a class="nav-link active" aria-current="page" href="formulaire.html">Nouveau prêt</a>
                     </li>
                 </div>
+                 <button id="themeToggle" class="btn btn-dark">
+                    Light
+
+                </button>
             </div>
         </nav>
 
@@ -83,3 +87,19 @@
     </div>
 </body>
 </html>
+<script>
+    const themeToggle = document.getElementById('themeToggle');
+
+    themeToggle.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-bs-theme');
+
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+        document.documentElement.setAttribute('data-bs-theme', newTheme);
+
+        themeToggle.textContent = newTheme === 'dark' ? 'Light' : 'Dark';
+
+        themeToggle.classList.toggle('btn-dark', newTheme === 'light');
+        themeToggle.classList.toggle('btn-light', newTheme === 'dark');
+    });
+</script>
