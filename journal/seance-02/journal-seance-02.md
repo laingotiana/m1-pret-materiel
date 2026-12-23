@@ -19,11 +19,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☒ | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☒ | ☐ | ☐ |
+| Requêtes préparées | ☐ | ☒ | ☐ | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☒ | ☐ |
+| Échappement et failles XSS | ☒ | ☐ | ☐ | ☐ |
 
 ---
 
@@ -31,27 +31,41 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
-| | 6 | | | |
+| 21:00| 1 | Compléter les trous dans les fichiers schema.sql, inc/db.php et init.php.
+Exécution de php init.php pour créer la base de données SQLite et vérifier que les 4 équipements sont bien enregistrés.
+Vérification que le fichier pret.sqlite n'est pas suivi par Git.
+Relancer le script une deuxième fois pour vérifier son comportement.|Difficulté à comprendre certaines instructions PDO et le fonctionnement de la création de la base de données. |Relecture des exemples du TP et vérification du rôle des différentes méthodes PDO |
+|21:25 | 2 | Modification du fichier liste.php pour récupérer les équipements depuis la base de données.
+Remplacement des données statiques par les données récupérées avec une requête SQL.
+Ajout de l'affichage de l'état des équipements avec une pastille de couleur.| Difficulté à comprendre comment parcourir les résultats de la requête et afficher chaque équipement dans le tableau HTML.|Utilisation de foreach pour parcourir les équipements et ajout de conditions pour afficher une pastille selon l'état de chaque équipement. |
+| 21:45| 3 | Création du fichier formulaire.php et préparation du formulaire de prêt.
+Ajout des champs pour le nom de l'emprunteur, l'adresse e-mail, les dates et les remarques.
+Récupération des équipements disponibles depuis la base de données pour remplir la liste déroulante.|Difficulté à organiser le traitement du formulaire et à comprendre la différence entre les données envoyées avec GET et POST. |Relecture des explications du TP et utilisation de $_GET pour récupérer les paramètres de l'URL et de $_POST pour traiter les données du formulaire. |
+| 22:00| 3 |Mise en place de la présélection de l'équipement à partir du paramètre equipement dans l'URL.
+Ajout de la vérification pour conserver l'équipement sélectionné dans la liste déroulante. |Difficulté à faire correspondre l'identifiant reçu dans l'URL avec celui des équipements disponibles. | Comparaison de l'identifiant reçu avec celui de chaque équipement lors du parcours de la liste.|
+|22:30 | 3 | Mise en place des validations du formulaire : vérification du nom, de l'adresse e-mail, des dates et de la disponibilité de l'équipement.
+Préparation de l'affichage des messages d'erreur en cas de saisie incorrecte.| Difficulté à regrouper toutes les erreurs de validation et à conserver les valeurs déjà saisies après l'envoi du formulaire.| Utilisation d'un tableau pour stocker les erreurs et récupération des anciennes valeurs avec $_POST afin de les réafficher dans le formulaire.|
+| 22:45| 3 | Mise en place de la redirection vers liste.php après l'enregistrement réussi du prêt.
+Préparation des tests du formulaire pour vérifier les différents cas de saisie.| Difficulté à comprendre pourquoi il faut rediriger après l'envoi du formulaire et comment éviter un nouvel envoi des mêmes données lors de l'actualisation.| Utilisation de header('Location: liste.php') après la validation et l'enregistrement du prêt.|
 | | 7 | | | |
 
 ### Questions posées par le TP
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse :À la première exécution, le script crée la base de données et insère les équipements et les prêts de départ. À la deuxième exécution, les tables sont supprimées puis recréées grâce à DROP TABLE IF EXISTS, donc les données sont réinitialisées.
+>PDO::ERRMODE_EXCEPTION permet de déclencher une exception lorsqu'une erreur se produit pendant une opération PDO.
+>Le fichier .sqlite n'est pas versionné parce qu'il est ajouté dans le .gitignore. Cela évite d'envoyer le fichier de base de données sur Git, contrairement aux fichiers SQL qui permettent de la recréer.
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse :Il n'y a pas de différence de résultat entre les deux écritures. <?= ... ?> est une forme raccourcie de <?php echo ... ?>, utilisée pour afficher directement une valeur.
+> On utilise (int) devant $eq['id'] pour convertir la valeur en entier avant de l'afficher dans le lien.
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse :Après un enregistrement réussi, la redirection vers liste.php permet d'afficher la liste sans renvoyer le formulaire. Si on actualise la page avec F5, la page est simplement rechargée.
+> Sans redirection, le navigateur pourrait proposer de renvoyer les données du formulaire POST. Cela pourrait provoquer un deuxième enregistrement du même prêt.
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
@@ -65,14 +79,14 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ## 3. Tests du formulaire (partie 3)
 
-| Test | Résultat observé | Conforme au cahier des charges ? |
-|---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Test                                                                             | Résultat observé                                                                                                                                                                                                                                        | Conforme au cahier des charges ? |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| Formulaire vide                                                                  | Le navigateur me dit de compléter le champ du Nom de l'emprunteur (plus exactement : Veuillez compléter ce champ)                                                                                                                                       | Oui                              |
+| E-mail invalide                                                                  | Le navigateur me dit : "Veuillez saisir une adresse e-mail valide"                                                                                                                                                                                      | Oui                              |
+| Retour antérieur à la sortie                                                     | L'exception que j'ai écrit est levée : "La date de retour ne peut pas être antérieure à la date de sortie."                                                                                                                                             | Oui                              |
+| Prêt valide : prêt enregistré, état de l'équipement modifié                      | Cela marche très bien, sans aucune erreur                                                                                                                                                                                                               | Oui                              |
+| Actualisation (F5) après enregistrement                                          | Il n'y a aucun changement, le résultat reste le même                                                                                                                                                                                                    | Oui                              |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | Je ne vois que les équipements disponible alors je ne peux pas choisir un équipement déjà prêté, mais lorsque je change la valeur du champ dans les outils de développement, mon exception est levée : "L'équipement sélectionné n'est pas disponible." | Oui                              |
 
 ---
 
