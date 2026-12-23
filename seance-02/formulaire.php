@@ -22,10 +22,10 @@
                     <a class="nav-link" href="#">Accueil</a>
                     </li>
                     <li class="nav-item">
-                    <a class="nav-link" href="liste.html">Équipements</a>
+                    <a class="nav-link" href="liste.phpl">Équipements</a>
                     </li>
                     <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="formulaire.html">Nouveau prêt</a>
+                    <a class="nav-link active" aria-current="page" href="formulaire.phpl">Nouveau prêt</a>
                     </li>
                 </div>
                  <button id="themeToggle" class="btn btn-dark">

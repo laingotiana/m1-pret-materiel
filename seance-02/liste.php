@@ -22,7 +22,7 @@
                 <a class="nav-link" href="#">Accueil</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="liste.html">Équipements</a>
+                <a class="nav-link active" aria-current="page" href="liste.php">Équipements</a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="formulaire.html">Nouveau prêt</a>
@@ -56,25 +56,25 @@
           <td>VP-001</td>
           <td>Vidéoprojecteur</td>
           <td class="table-success">Disponible</td>
-          <td><a class="btn btn-primary" role="button" href="detail.html">Voir</a></td>
+          <td><a class="btn btn-primary" role="button" href="detail.php">Voir</a></td>
         </tr>
         <tr>
           <td>PC-001</td>
           <td>Ordinateur portable</td>
           <td class="table-warning">Prêté</td>
-          <td><a class="btn btn-primary" role="button" href="detail.html">Voir</a></td>    
+          <td><a class="btn btn-primary" role="button" href="detail.php">Voir</a></td>    
         </tr>
         <tr>
           <td>IM-001</td>
           <td>Imprimante</td>
           <td class="table-danger">En panne</td>
-          <td><a class="btn btn-primary" role="button" href="detail.html">Voir</a></td>
+          <td><a class="btn btn-primary" role="button" href="detail.php">Voir</a></td>
         </tr>
         <tr>
           <td>EC-001</td>
           <td>Ecran</td>
           <td class="table-success">Disponible</td>
-          <td><a class="btn btn-primary" role="button" href="detail.html">Voir</a></td>
+          <td><a class="btn btn-primary" role="button" href="detail.php">Voir</a></td>
         </tr>
       </tbody>
     </table>

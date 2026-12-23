@@ -23,10 +23,10 @@
                     <a class="nav-link" href="#">Accueil</a>
                     </li>
                     <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="liste.html">Équipements</a>
+                    <a class="nav-link active" aria-current="page" href="liste.php">Équipements</a>
                     </li>
                     <li class="nav-item">
-                    <a class="nav-link" href="formulaire.html">Nouveau prêt</a>
+                    <a class="nav-link" href="formulaire.php">Nouveau prêt</a>
                     </li>
                 </div>
                 <button id="themeToggle" class="btn btn-dark">
@@ -35,12 +35,12 @@
             </div>
         </nav>
         <main>
-            <p><a href="liste.html" class="link-body-emphasis"><- Retour à la liste</a></p>
+            <p><a href="liste.php" class="link-body-emphasis"><- Retour à la liste</a></p>
             <div class="card" style="width: 18rem;">
                 <div class="card-body">
                     <h5 class="card-title">VP-001 · Vidéoprojecteur <p style="color: green;">Disponible</p></h5>
                     <h6 class="card-subtitle mb-2 text-body-secondary">Salle B12 · acheté en 2023</h6>
-                    <a href="formulaire.html" class="btn btn-primary">Emprunter</a>
+                    <a href="formulaire.php" class="btn btn-primary">Emprunter</a>
                     <p>Historique des prêts</p>
                     <ul>
                         <li>Rakoto · 12/11 → 14/11</li>
