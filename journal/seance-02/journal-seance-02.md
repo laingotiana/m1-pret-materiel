@@ -47,7 +47,9 @@ Ajout de la vérification pour conserver l'équipement sélectionné dans la lis
 Préparation de l'affichage des messages d'erreur en cas de saisie incorrecte.| Difficulté à regrouper toutes les erreurs de validation et à conserver les valeurs déjà saisies après l'envoi du formulaire.| Utilisation d'un tableau pour stocker les erreurs et récupération des anciennes valeurs avec $_POST afin de les réafficher dans le formulaire.|
 | 22:45| 3 | Mise en place de la redirection vers liste.php après l'enregistrement réussi du prêt.
 Préparation des tests du formulaire pour vérifier les différents cas de saisie.| Difficulté à comprendre pourquoi il faut rediriger après l'envoi du formulaire et comment éviter un nouvel envoi des mêmes données lors de l'actualisation.| Utilisation de header('Location: liste.php') après la validation et l'enregistrement du prêt.|
-| | 7 | | | |
+|23:10 | 4 | Envoi de l'ID de l'équipement pour voir les détails de l'équipement| | |
+|23:20 | 4 | Ajout de la requête pour prendre l'historique des prêts d'un équipement et affichage de ce dernier  | | |
+|23:45 | 4      | Affichage d'erreur 404 si l'id n'existe pas<br>Ajout d'une condition où le bouton "Emprunter" s'affiche que lorsque l'équipement est disponible<br>Requête préparée et affichage échappée  
 
 ### Questions posées par le TP
 
