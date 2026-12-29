@@ -52,6 +52,7 @@ Préparation des tests du formulaire pour vérifier les différents cas de saisi
 |23:45 | 4      | Affichage d'erreur 404 si l'id n'existe pas<br>Ajout d'une condition où le bouton "Emprunter" s'affiche que lorsque l'équipement est disponible<br>Requête préparée et affichage échappée  
 | 14:45 | 5    | Création de `header.php` et `footer.php` pour mettre la navigation et le footer<br>Include de ces derniers dans les fichiers pour les utiliser<br>Garder les pages actives 
 |15:00 | 6    | Ajout d'une fonctionnalité de recherche dans la liste des équipements.\<br>Modification de la requête SQL et comparaison entre une recherche par concaténation et une recherche utilisant une requête préparée.
+| 16: 00 | 7 | Mise à jour de la requête SQL pour la recherche.<br>Ajout d'un menu déroulant permettant de filtrer les équipements selon leur état.<br>Vérification du fonctionnement de la recherche avec les différents critères.<br>Finalisation du journal de séance et ajout des captures d'écran. |
  
 
 ### Questions posées par le TP
@@ -175,10 +176,24 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : B
+- **Démarche suivie** : 
+	- J'ai commencé par adapter la requête SQL afin de permettre une recherche selon la désignation et l'état de l'équipement.
+		```sql
+		SELECT * FROM equipements WHERE designation LIKE :q AND etat LIKE :etat ORDER BY reference
+		```
+	- J'ai ensuite modifié la méthode execute() pour transmettre les deux critères de recherche.
+		```php
+		$stmt->execute(['q'=> '%'. $q .'%', 'etat' => '%'. $etat .'%']);
+		```
+	- $stmt->execute(['q' => '%' . $q . '%', 'etat' => '%' . $etat . '%']);
+
+  - J'ai ajouté un menu déroulant (select) contenant les différents états des équipements
+	- Enfin, j'ai effectué des tests pour vérifier le bon fonctionnement de la recherche
 - **Résultat** (captures dans `journal/seance-02/captures/`) :
-- **Limites constatées** :
+La recherche fonctionne correctement en utilisant les critères de désignation et d'état. Les captures d'écran sont enregistrées dans journal/seance-02/captures/.
+- **Limites constatées** :Les différents états des équipements sont encore définis directement dans le code. Ils ne sont pas récupérés automatiquement depuis la base de données.
+
 
 ---
 
@@ -186,59 +201,63 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> 
+> GET permet de récupérer ou de transmettre des informations à travers l'URL. Par exemple, dans liste.php, le champ de recherche envoie sa valeur à la même page, qui peut ensuite la récupérer avec $_GET.
+> POST permet d'envoyer des données de manière plus discrète, sans les afficher dans l'URL. Dans formulaire.php, il est utilisé pour transmettre les informations saisies par l'utilisateur afin d'enregistrer un nouveau prêt dans la base de données.
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
-> 
+> Une requête préparée permet de sécuriser les échanges avec la base de données et de limiter les risques d'injection SQL. Les valeurs saisies par l'utilisateur sont traitées comme des données et non comme des instructions SQL.
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
-> 
+> htmlspecialchars permet de convertir certains caractères spéciaux en entités HTML. Ainsi, une saisie comme <h1>Hello !</h1> est affichée comme du texte au lieu d'être interprétée comme une véritable balise HTML par le navigateur. Cela permet notamment d'éviter les attaques XSS.
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
-> 
+> La redirection permet d'éviter que les données du formulaire soient envoyées une deuxième fois lorsque l'utilisateur actualise la page. Après l'enregistrement, l'utilisateur est redirigé vers une autre page, par exemple liste.php.
 
 **5. Différence entre `include` et `require`**
 
-> 
+> include permet d'intégrer un autre fichier dans une page. Si le fichier est introuvable, PHP affiche un avertissement, mais continue généralement l'exécution du programme.
+>require fonctionne de manière similaire, mais si le fichier nécessaire est introuvable, PHP génère une erreur qui interrompt l'exécution du programme.
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+> Les requêtes SQL sont directement écrites dans les pages PHP. Cela peut rendre le code difficile à organiser et à maintenir, surtout lorsque le projet devient plus grand.
+>Dans formulaire.php, le traitement et l'affichage du formulaire sont regroupés dans le même fichier. Cela peut rendre la page plus difficile à lire et à modifier.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : Les requêtes prépares 
+- **Une notion encore floue** : Les syntaxes pour la connexion avec PDO.
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : db.php, ligne 7
+	db.php, ligne 9
+- **Part du travail assistée par l'IA** (estimation en %) : 30%
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1.
-  2.
-  3.
+  1. Les requêtes SQL directement dans la page
+  2. Les pages qui traitent eux-mêmes les traitements d'un formulaire. 
+  3. La connexion PDO reste toujours ouvert.
 - **Question à poser en début de séance 3** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☒ | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☐ | ☒ | ☐ |
+| Requêtes préparées | ☐ | ☒ | ☐ | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☒ |
+| Échappement et failles XSS | ☐ | ☒ | ☐ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public
-- [ ] Captures dans `journal/seance-02/captures/`
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
+- [x] `php init.php` recrée la base sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-02/` du dépôt public
+- [x] Captures dans `journal/seance-02/captures/`
+- [x] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
 - [ ] Tag `seance-02` créé et poussé
