@@ -1,5 +1,4 @@
-<?php
+<h1>Erreur <?= (int) $code ?></h1>
+<p><?= e($message) ?></p>
 
-function erreur(int $code, string $message) : string {
-    echo "Error " . $code . "<br/>" . $message;
-}
+<a href="<?= e(url('/')) ?>">Retour à l'accueil</a>
