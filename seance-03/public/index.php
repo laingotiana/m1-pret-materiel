@@ -1,5 +1,5 @@
 <?php
-// header('Content-Type: text/plain; charset=UTF-8');
+session_start();
 // include('../src/helpers.php');
 require_once __DIR__ . '/../src/helpers.php';
 require_once __DIR__ . '/../src/db.php';
