@@ -50,7 +50,9 @@ Préparation des tests du formulaire pour vérifier les différents cas de saisi
 |23:10 | 4 | Envoi de l'ID de l'équipement pour voir les détails de l'équipement| | |
 |23:20 | 4 | Ajout de la requête pour prendre l'historique des prêts d'un équipement et affichage de ce dernier  | | |
 |23:45 | 4      | Affichage d'erreur 404 si l'id n'existe pas<br>Ajout d'une condition où le bouton "Emprunter" s'affiche que lorsque l'équipement est disponible<br>Requête préparée et affichage échappée  
-| | 5    | Création de `header.php` et `footer.php` pour mettre la navigation et le footer<br>Include de ces derniers dans les fichiers pour les utiliser<br>Garder les pages actives 
+| 14:45 | 5    | Création de `header.php` et `footer.php` pour mettre la navigation et le footer<br>Include de ces derniers dans les fichiers pour les utiliser<br>Garder les pages actives 
+|15:00 | 6    | Ajout d'une fonctionnalité de recherche dans la liste des équipements.\<br>Modification de la requête SQL et comparaison entre une recherche par concaténation et une recherche utilisant une requête préparée.
+ 
 
 ### Questions posées par le TP
 
@@ -102,11 +104,26 @@ Préparation des tests du formulaire pour vérifier les différents cas de saisi
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
-- **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+- **Requête avec concaténation :**  
+ '$sql = "SELECT * FROM equipements WHERE designation LIKE '%" . $q . "%' ORDER BY reference";' 
+
+- **Recherche normale :**  
+  En saisissant « Cam », la liste affiche l'équipement correspondant, c'est-à-dire la caméra.
+
+- **Recherche avec `' OR '1'='1` :**  
+  La requête SQL est modifiée par la saisie de cette valeur. Cela peut entraîner l'affichage de tous les équipements au lieu de filtrer uniquement les résultats correspondants.
+
+- **Correction appliquée :**  
+  Remplacement de la concaténation par une requête préparée afin de sécuriser la recherche.
+  ```php
+  $sql = "SELECT * FROM equipements WHERE designation LIKE :q ORDER BY reference";
+
+  $stmt = $pdo->prepare($sql);
+  $stmt->execute(['q' => '%' . $q . '%']);
+  ```
+
+- **Résultat après correction :**  
+  Après avoir effectué la même recherche avec `' OR '1'='1`, aucun équipement ne correspond à cette valeur. La liste reste donc vide et le message « Aucun équipement » s'affiche.
 
 ### Expérience B : faille XSS
 
