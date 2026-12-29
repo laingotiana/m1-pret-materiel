@@ -50,6 +50,7 @@ Préparation des tests du formulaire pour vérifier les différents cas de saisi
 |23:10 | 4 | Envoi de l'ID de l'équipement pour voir les détails de l'équipement| | |
 |23:20 | 4 | Ajout de la requête pour prendre l'historique des prêts d'un équipement et affichage de ce dernier  | | |
 |23:45 | 4      | Affichage d'erreur 404 si l'id n'existe pas<br>Ajout d'une condition où le bouton "Emprunter" s'affiche que lorsque l'équipement est disponible<br>Requête préparée et affichage échappée  
+| | 5    | Création de `header.php` et `footer.php` pour mettre la navigation et le footer<br>Include de ces derniers dans les fichiers pour les utiliser<br>Garder les pages actives 
 
 ### Questions posées par le TP
 
@@ -72,6 +73,11 @@ Préparation des tests du formulaire pour vérifier les différents cas de saisi
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
 > Réponse :
+>En-tête : 7 lignes
+> Navigation : 24 lignes
+> Pied de page : 5 lignes
+> La différence entre `include` et `require` c'est que require est vraiment un besoin de la page, si le fichier dans `require` a des erreurs alors toute la page ne fonctionnera pas. Mais si `include` plante, ca n'affecte pas totalement la page. (ca ne bloque pas la page)
+> Si le projet grandit, il devient difficile de savoir d'ou proviennent les variables, et ou vont les variables, leurs utilites dans le code etc... donc ce sera difficile de debugger à un certain moment
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
