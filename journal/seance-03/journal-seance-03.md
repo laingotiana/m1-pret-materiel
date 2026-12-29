@@ -33,9 +33,9 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
+| 15:36 | 1 | Mettre les lignes de codes dans `public/index.php`<br>Tester et vérifier les requêtes| | |
+| 15:40 | 1 | Compléter les trous de la fonctions `chemin_courant()`<br>Mettre `chemin_courant()` dans `public/index.php` pour tester si ça fonctionne comme il faut| | |
+| 18:45 | 1 | Déclaration des constantes dans `src/config.php`<br>Déplacement de `inc/db.php` vers `src/db.php`<br>Tester si la fonction connecter() fonctionne encore<br>Regarder la documentation de PDO pour que la connexion ne s'ouvre pas à chaque requête | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -44,7 +44,9 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
-> Réponse :
+> Réponse : Avant : le chemin de `/equipements` et `/equipements/` sont différents
+> Après : le chemin de `/equipements` et `/equipements/` devient tous `/equipements`
+> Parce qu'on veut un seul point d'entrée unique pour l'application, qui est `index.php`, donc on renseigne public au serveur pour qu'il lance le serveur depuis le dossier `public/`
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
