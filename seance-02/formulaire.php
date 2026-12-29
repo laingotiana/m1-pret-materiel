@@ -1,3 +1,15 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+
+$stmt = $pdo->prepare("SELECT * FROM equipements WHERE etat = :etat");
+$stmt->execute(['etat' => 'Disponible']);
+$eq_dispo = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// var_dump($eq_dispo);
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -22,7 +34,7 @@
                     <a class="nav-link" href="#">Accueil</a>
                     </li>
                     <li class="nav-item">
-                    <a class="nav-link" href="liste.phpl">Équipements</a>
+                    <a class="nav-link" href="liste.php">Équipements</a>
                     </li>
                     <li class="nav-item">
                     <a class="nav-link active" aria-current="page" href="formulaire.phpl">Nouveau prêt</a>
@@ -51,10 +63,9 @@
                 <div class="mb-3">    
                     <label for="equipement">Équipement</label>
                     <select class="form-select" id="equipement" name="equipement">
-                        <option value="VP-001">Vidéoprojecteur</option>
-                        <option value="PC-001">Ordinateur portable</option>
-                        <option value="IM-001">Imprimante</option>
-                        <option value="EC-001">Ecran</option>
+                        <?php foreach ($eq_dispo as $eq) { ?>
+                            <option value="<?= $eq['id'] ?>"><?= $eq['designation'] ?></option>
+                        <?php } ?>
                     </select>
                 </div>
                 <div class="row mb-3">
